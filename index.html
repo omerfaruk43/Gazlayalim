@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Kral Motivasyon</title>
+  <meta name="theme-color" content="#e74c3c"/>
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="apple-touch-icon" href="https://wallpapers.com/images/hd/lion-king-pictures-9gcc5scxr3pdnsss.jpg"/> <!-- icon olarak kullanabilirsin, ya da kendi fotoğrafını koy -->
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      color: #222;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .container {
+      background: rgba(255,255,255,0.9);
+      padding: 40px 30px;
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      max-width: 90%;
+      backdrop-filter: blur(10px);
+    }
+    h1 { 
+      color: #c0392b; 
+      font-size: 2.5em; 
+      margin: 0 0 20px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+    }
+    #motivasyon {
+      font-size: 1.4em;
+      line-height: 1.5;
+      min-height: 100px;
+    }
+    button {
+      margin-top: 30px;
+      padding: 15px 50px;
+      font-size: 1.3em;
+      background: #e74c3c;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(231,76,60,0.4);
+      transition: all 0.3s;
+    }
+    button:hover { 
+      background: #c0392b; 
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(231,76,60,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Kral Bugün de Senin Günün 💪👑</h1>
+    <p id="motivasyon">Tıkla da gazı basalım kanka!</p>
+    <button onclick="yeniMotivasyon()">Yeni Gaz Ver Lan!</button>
+  </div>
+
+  <script>
+    const motivasyonlar = [
+      "Sen kralısın lan, tahtın hazır, kalk otur üstüne!",
+      "Antalya sıcağında erime, erit etrafı 🔥",
+      "Bugün kalktın ya, o bile efsane başarı.",
+      "Para gelecek, sabret… ya da kalk çalış aslan parçası 😂",
+      "Senin gibisi yok kanka, değerini bil.",
+      "Hayat kısa, gülümse ve bas gaza.",
+      "Düşüyosun ama kalkıyosun, aslan gibi!",
+      "Kral sensin, unutma bunu her sabah.",
+      "Bugün bi kahve iç, dünya düzelsin.",
+      "Her şey yoluna girer, sen yeter ki pes etme."
+    ];
+
+    function yeniMotivasyon() {
+      const rastgele = Math.floor(Math.random() * motivasyonlar.length);
+      document.getElementById("motivasyon").innerText = motivasyonlar[rastgele];
+    }
+
+    // Service Worker'ı kaydet (PWA için)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW hazır kral!'))
+          .catch(err => console.log('SW hata:', err));
+      });
+    }
+  </script>
+</body>
+</html>
